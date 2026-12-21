@@ -13,7 +13,7 @@ copia de la versión japonesa para aplicarlo.
 
 ## Estado
 
-Versión **[v1.0](../../releases/tag/v1.0)**: primera versión publicada.
+Versión **[v1.1](../../releases/tag/v1.1)** para mejorar el arranque en consolas PAL.
 
 | Parte | Estado |
 |---|---|
@@ -33,7 +33,11 @@ de NERV («OBJECT 15th ANGEL», «SIGNAL LOST»…).
 
 ### Comprobaciones y limitaciones
 
-Todo se ha probado en emulador (parallel-n64 con el renderizador angrylion).
+En la 1.1 se ha comprobado el arranque con ParaLLEl N64 y Gopher64 en Linux.
+En ParaLLEl N64 se ha llegado hasta la primera misión en NTSC y con PAL simulado.
+Falta comprobar el resultado en una Nintendo 64 PAL con ED64 Plus o EverDrive.
+
+Pruebas anteriores de la traducción en ParaLLEl N64 con angrylion
 
 - **Jugado desde partida nueva:** menús, la misión 1 completa (intro, ficha,
   instrucciones, combate ganado, resultado y guardado), una partida perdida
@@ -81,21 +85,29 @@ una captura.
    Si no coincide, el parche fallará o dará un resultado corrupto.
 4. Aplica el parche con una de estas herramientas:
    - **Windows**: [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases)
-   - **Linux / macOS**: `xdelta3 -d -s "Neon Genesis Evangelion (Japan).z64" Neon.Genesis.Evangelion.N64.ES.v1.0.xdelta "Neon Genesis Evangelion (ES).z64"`
-5. Comprueba que la ROM resultante tiene MD5 **`e1c1937c7582bad1767d82243e0a73b0`**.
+   - **Linux / macOS**: `xdelta3 -d -s "Neon Genesis Evangelion (Japan).z64" Neon.Genesis.Evangelion.N64.ES.v1.1.xdelta "Neon Genesis Evangelion (ES).z64"`
+5. Comprueba que la ROM resultante tiene MD5 **`9fe7988a0beca437b1713bd025945d8d`**.
 6. Cárgala en tu emulador o flashcard.
 
-### Guardado (importante)
+### Arranque y guardado
 
-El juego usa **EEPROM de 16 Kbit**. Los emuladores reconocen el juego original
-por su huella, pero no la ROM traducida. Por eso el parche le pone a la ROM la
-**cabecera avanzada de homebrew** (identificador «ED», guardado EEPROM 16K), que
-mupen64plus, RetroArch (Mupen64Plus-Next y ParaLLEl), ares, simple64 y EverDrive
-leen solos. La suma de comprobación de la cabecera es la del original, así que
-arranca en consola y Project64 la sigue reconociendo.
+La versión 1.1 corrige una parada del juego japonés al detectar una señal PAL.
+Conserva las rutas de 50 y 60 Hz del juego y solicita al cartucho que use la
+región de la consola. La cabecera indica **EEPROM de 16 Kbit** (2 KiB).
 
-Si el juego **se queda en negro al arrancar**, tu emulador está usando EEPROM 4K:
-cambia a mano el tipo de guardado a **EEPROM 16K (16 Kbit)**.
+Si aparece una pantalla negra, comprueba el MD5 de la ROM traducida y el tipo
+de guardado. Si tu cartucho o emulador permite elegirlo, selecciona **EEPROM 16K**.
+La opción de 4 Kbit también bloquea el arranque en nuestras pruebas.
+Guarda una copia de tu partida antes de cambiar la configuración del cartucho.
+
+La detección automática depende del dispositivo y del firmware.
+Consulta el [manual de EverDrive-64 X](https://krikzz.com/pub/support/everdrive-64/x-series/everdrive-64-manual.pdf)
+para los ajustes de esa familia de cartuchos.
+
+## Cambios
+
+- **1.1** Ajuste de arranque PAL y configuración de la cabecera. La traducción es la misma.
+- **1.0** Primera versión publicada.
 
 ## Aviso
 
